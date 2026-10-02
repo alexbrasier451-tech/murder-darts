@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Original animated retro chrome Nifty 50 scene">
+  <defs>
+    <radialGradient id="nifty-bg" cx="50%" cy="42%" r="78%"><stop stop-color="#174e63"/><stop offset="0.52" stop-color="#09202c"/><stop offset="1" stop-color="#03070a"/></radialGradient>
+    <linearGradient id="nifty-chrome" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7ffff"/><stop offset="0.22" stop-color="#71e4ee"/><stop offset="0.48" stop-color="#f7ffff"/><stop offset="0.72" stop-color="#727b92"/><stop offset="1" stop-color="#eafcff"/></linearGradient>
+    <linearGradient id="nifty-pink" x1="0" x2="1"><stop stop-color="#ff5aa7"/><stop offset="1" stop-color="#ffbd55"/></linearGradient>
+    <filter id="nifty-glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="nifty-shadow"><feDropShadow dx="0" dy="15" stdDeviation="9" flood-color="#000" flood-opacity="0.66"/></filter>
+  </defs>
+  <rect width="900" height="620" fill="url(#nifty-bg)"/>
+  <path d="M0 430h900v190H0z" fill="#071117"/>
+  <path d="M0 430h900M0 485h900M0 540h900M90 430l-72 190M210 430l-36 190M330 430l-12 190M450 430v190M570 430l12 190M690 430l36 190M810 430l72 190" stroke="#27d9ea" stroke-width="4" opacity="0.34"/>
+  <g filter="url(#nifty-glow)" opacity="0.92">
+    <path d="M450 46l28 74 79-36-35 80 82 20-79 34 49 68-86-18-8 88-46-75-61 64 11-88-89-2 72-52-64-59 88 15z" fill="url(#nifty-pink)">
+      <animateTransform attributeName="transform" type="rotate" from="0 450 205" to="360 450 205" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g transform="translate(224 96)" filter="url(#nifty-shadow)">
+    <path d="M52 350V174C52 54 140 6 226 6s174 48 174 168v176z" fill="#172431" stroke="url(#nifty-chrome)" stroke-width="18"/>
+    <path d="M88 334V178c0-84 54-128 138-128s138 44 138 128v156z" fill="#07141c" stroke="#ff5aa7" stroke-width="12"/>
+    <path d="M112 164c34-86 194-86 228 0" fill="none" stroke="#27d9ea" stroke-width="14" filter="url(#nifty-glow)">
+      <animate attributeName="stroke" values="#27d9ea;#ff5aa7;#ffbd55;#27d9ea" dur="2.4s" repeatCount="indefinite"/>
+    </path>
+    <circle cx="226" cy="174" r="84" fill="#18394a" stroke="url(#nifty-chrome)" stroke-width="11"/>
+    <circle cx="226" cy="174" r="50" fill="#ff5aa7" opacity="0.34"><animate attributeName="r" values="40;58;40" dur="1.4s" repeatCount="indefinite"/></circle>
+    <text x="226" y="206" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="116" fill="url(#nifty-chrome)" stroke="#07141c" stroke-width="13" paint-order="stroke">50</text>
+    <path d="M94 270h264M94 306h264" stroke="#ffbd55" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="118" cy="384" r="24" fill="#27d9ea"/><circle cx="334" cy="384" r="24" fill="#ff5aa7"/>
+  </g>
+  <g fill="#eaffff" filter="url(#nifty-glow)">
+    <path d="M96 172l10 26 28 2-22 18 7 27-23-15-23 15 7-27-22-18 28-2z"><animate attributeName="opacity" values=".3;1;.3" dur="1.1s" repeatCount="indefinite"/></path>
+    <path d="M798 116l12 31 33 2-26 21 8 32-27-18-27 18 8-32-26-21 33-2z"><animate attributeName="opacity" values="1;.25;1" dur="1.5s" repeatCount="indefinite"/></path>
+  </g>
+  <text x="450" y="82" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="64" fill="url(#nifty-chrome)" stroke="#031017" stroke-width="12" paint-order="stroke">NIFTY FIFTY</text>
+  <text x="450" y="578" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="34" fill="#ffbd55">CHROME POLISHED - STYLE ENGAGED</text>
+</svg>

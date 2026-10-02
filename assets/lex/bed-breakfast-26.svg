@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Original animated British bed and breakfast darts scene for a score of 26">
+  <defs>
+    <linearGradient id="bnb-sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#31546c"/><stop offset="0.62" stop-color="#e4a761"/><stop offset="1" stop-color="#39251c"/></linearGradient>
+    <linearGradient id="bnb-house" x1="0" x2="1"><stop stop-color="#ead8b7"/><stop offset="0.5" stop-color="#b98c61"/><stop offset="1" stop-color="#e1c59a"/></linearGradient>
+    <filter id="bnb-glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="bnb-shadow"><feDropShadow dx="0" dy="13" stdDeviation="8" flood-color="#000" flood-opacity="0.68"/></filter>
+  </defs>
+  <rect width="900" height="620" fill="url(#bnb-sky)"/>
+  <circle cx="744" cy="112" r="66" fill="#ffd978" filter="url(#bnb-glow)"><animate attributeName="opacity" values=".68;1;.68" dur="3.2s" repeatCount="indefinite"/></circle>
+  <path d="M0 450c152-48 298-35 438 12s294 44 462-14v172H0z" fill="#18291c"/>
+  <g transform="translate(102 126)" filter="url(#bnb-shadow)">
+    <path d="M52 146L348 0l296 146v316H52z" fill="url(#bnb-house)" stroke="#452d23" stroke-width="14"/>
+    <path d="M18 154L348-18l330 172" fill="none" stroke="#3b2720" stroke-width="34" stroke-linejoin="round"/>
+    <g fill="#183649" stroke="#f7e9c6" stroke-width="10">
+      <rect x="112" y="178" width="104" height="94"/><rect x="480" y="178" width="104" height="94"/>
+      <path d="M164 178v94M112 225h104M532 178v94M480 225h104"/>
+    </g>
+    <path d="M272 462V236c0-40 32-72 72-72h8c40 0 72 32 72 72v226z" fill="#2e5e43" stroke="#f7e9c6" stroke-width="12"/>
+    <circle cx="389" cy="320" r="8" fill="#ffd978"/>
+    <g transform="translate(222 54)">
+      <rect width="252" height="96" rx="8" fill="#4c281f" stroke="#ffd978" stroke-width="9"/>
+      <text x="126" y="39" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#fff0c9">THE TWENTY SIX</text>
+      <text x="126" y="76" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="31" fill="#ffd978">BED &amp; BREAKFAST</text>
+      <animateTransform attributeName="transform" additive="sum" type="rotate" values="-2 126 0;2 126 0;-2 126 0" dur="2.5s" repeatCount="indefinite"/>
+    </g>
+    <g transform="translate(464 312)">
+      <rect width="140" height="108" rx="10" fill="#172018" stroke="#ffd978" stroke-width="9"/>
+      <text x="70" y="46" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#fff0c9">ROOM</text>
+      <text x="70" y="88" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="45" fill="#ffd978">2/6</text>
+    </g>
+  </g>
+  <g transform="translate(78 374)" filter="url(#bnb-shadow)">
+    <ellipse cx="146" cy="104" rx="132" ry="68" fill="#f7ead0" stroke="#70533c" stroke-width="9"/>
+    <ellipse cx="130" cy="98" rx="58" ry="38" fill="#fffaf0"/><circle cx="130" cy="98" r="22" fill="#f1bd3d"/>
+    <path d="M188 72l64 17-20 55-66-20z" fill="#c77a32" stroke="#6c3c20" stroke-width="7"><animateTransform attributeName="transform" type="translate" values="0 0;0 -10;0 0" dur="1.8s" repeatCount="indefinite"/></path>
+  </g>
+  <g transform="translate(626 338)" filter="url(#bnb-shadow)">
+    <path d="M64 68c0-52 34-68 76-68s76 16 76 68v92H64z" fill="#f2e7cf" stroke="#583a2a" stroke-width="9"/>
+    <path d="M216 78c78-22 86 82 14 88" fill="none" stroke="#f2e7cf" stroke-width="26"/>
+    <path d="M72 68H8l56 48" fill="#f2e7cf" stroke="#583a2a" stroke-width="9"/>
+    <g fill="none" stroke="#fff5d8" stroke-width="9" stroke-linecap="round" opacity="0.78">
+      <path d="M102-10c-25-38 24-46 3-84"><animate attributeName="d" values="M102-10c-25-38 24-46 3-84;M102-10c24-38-18-50 8-84;M102-10c-25-38 24-46 3-84" dur="2.4s" repeatCount="indefinite"/></path>
+      <path d="M166-10c22-36-22-48 6-80"><animate attributeName="d" values="M166-10c22-36-22-48 6-80;M166-10c-20-40 18-52-4-80;M166-10c22-36-22-48 6-80" dur="2.1s" repeatCount="indefinite"/></path>
+    </g>
+  </g>
+  <g stroke="#f7e9c6" stroke-width="9" stroke-linecap="round" filter="url(#bnb-glow)">
+    <path d="M450 76l-82 100M450 76l22 122M450 76l112 84"/>
+    <g fill="#d24a44" stroke="#f7e9c6"><path d="M368 176l-23-3 15-18z"/><path d="M472 198l-17-15 22-5z"/><path d="M562 160l-22 5 5-23z"/></g>
+    <text x="352" y="212" font-family="Arial Black, Impact, sans-serif" font-size="32" fill="#fff">20</text>
+    <text x="454" y="232" font-family="Arial Black, Impact, sans-serif" font-size="32" fill="#fff">5</text>
+    <text x="560" y="196" font-family="Arial Black, Impact, sans-serif" font-size="32" fill="#fff">1</text>
+  </g>
+  <text x="450" y="74" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="70" fill="#fff0c9" stroke="#3f261d" stroke-width="13" paint-order="stroke">BED &amp; BREAKFAST</text>
+  <text x="450" y="580" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="38" fill="#ffd978" stroke="#182016" stroke-width="8" paint-order="stroke">20 + 5 + 1 = 26</text>
+</svg>

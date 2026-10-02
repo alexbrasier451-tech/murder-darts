@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Original animated grime splashed Dirty 30 scene">
+  <defs>
+    <radialGradient id="dirty-bg" cx="50%" cy="35%" r="78%"><stop stop-color="#526122"/><stop offset="0.55" stop-color="#18200d"/><stop offset="1" stop-color="#050704"/></radialGradient>
+    <linearGradient id="dirty-metal" x1="0" x2="1"><stop stop-color="#a7a493"/><stop offset="0.45" stop-color="#42473e"/><stop offset="1" stop-color="#77725f"/></linearGradient>
+    <filter id="dirty-glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="dirty-shadow"><feDropShadow dx="0" dy="14" stdDeviation="9" flood-color="#000" flood-opacity="0.72"/></filter>
+  </defs>
+  <rect width="900" height="620" fill="url(#dirty-bg)"/>
+  <g opacity="0.24" fill="#b3cf38">
+    <circle cx="92" cy="112" r="72"/><circle cx="806" cy="172" r="96"/><circle cx="724" cy="520" r="128"/>
+    <animate attributeName="opacity" values=".12;.34;.16" dur="2.6s" repeatCount="indefinite"/>
+  </g>
+  <path d="M0 86h900v54H0z" fill="#171914"/>
+  <path d="M0 86l86 54h72L72 86h112l86 54h72l-86-54h112l86 54h72l-86-54h112l86 54h72l-86-54h112l86 54h70V86z" fill="#d2aa32" opacity="0.82"/>
+  <g fill="#a8bf38" opacity="0.9">
+    <path d="M150 126c30 70 21 145 5 232h45c-8-73-21-163 13-232z"><animate attributeName="d" dur="2.2s" repeatCount="indefinite" values="M150 126c30 70 21 145 5 232h45c-8-73-21-163 13-232z;M150 126c30 92 15 175 5 252h45c-6-91-18-180 13-252z;M150 126c30 70 21 145 5 232h45c-8-73-21-163 13-232z"/></path>
+    <path d="M684 126c17 58 8 104 4 168h36c-2-64-14-111 7-168z"><animate attributeName="opacity" values=".55;1;.55" dur="1.6s" repeatCount="indefinite"/></path>
+  </g>
+  <g transform="translate(258 152)" filter="url(#dirty-shadow)">
+    <path d="M70 82h244l42 368H28z" fill="url(#dirty-metal)" stroke="#161912" stroke-width="14"/>
+    <path d="M42 92h304l-18-72H60z" fill="#595d50" stroke="#171914" stroke-width="14"/>
+    <path d="M62 116h272M76 184h244M84 252h228M92 320h212" stroke="#272b25" stroke-width="9" opacity="0.64"/>
+    <g fill="#b7ce38" stroke="#31400f" stroke-width="7">
+      <path d="M96 42c52-47 143-49 196 0l-18 62H116z"/>
+      <circle cx="78" cy="72" r="24"/><circle cx="310" cy="80" r="30"/>
+    </g>
+    <text x="194" y="292" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="164" fill="#e5dfbd" stroke="#1b1e17" stroke-width="18" paint-order="stroke">30</text>
+  </g>
+  <g fill="#d5ed51" filter="url(#dirty-glow)">
+    <circle cx="218" cy="448" r="18"><animate attributeName="r" values="10;23;10" dur="1.4s" repeatCount="indefinite"/></circle>
+    <circle cx="678" cy="390" r="14"><animate attributeName="cy" values="390;420;390" dur="1.8s" repeatCount="indefinite"/></circle>
+    <path d="M78 500c94-46 182-38 268 10s182 54 282 4 158-48 220-2" fill="none" stroke="#a8bf38" stroke-width="28" stroke-linecap="round"/>
+  </g>
+  <text x="450" y="78" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="62" fill="#e5dfbd" stroke="#11150a" stroke-width="12" paint-order="stroke">DIRTY THIRTY</text>
+  <text x="450" y="576" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="34" fill="#d5ed51">FILTH LEVEL: CRITICAL</text>
+</svg>

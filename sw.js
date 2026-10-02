@@ -1,27 +1,32 @@
-const CACHE_NAME = "murder-darts-v45";
+const CACHE_NAME = "murder-darts-v47";
 
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=45",
+  "./styles.css?v=47",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-maskable.svg",
-  "./assets/splash-dartboard-cape.webp?v=45",
-  "./assets/lex/camera-180.svg?v=45",
-  "./assets/lex/darts-great.svg?v=45",
-  "./assets/lex/hundred-caller.svg?v=45",
-  "./assets/lex/irish-33.svg?v=45",
-  "./assets/lex/lounge-legend.svg?v=45",
-  "./assets/lex/lounge-ecstatic.svg?v=45",
-  "./assets/lex/lounge-sad.svg?v=45",
-  "./assets/lex/lex-corp-activation.svg?v=45",
-  "./assets/lex/puppet-crisis.svg?v=45",
-  "./assets/lex/very-nice-60.svg?v=45",
-  "./assets/lex/wicked-bass.svg?v=45",
-  "./src/app.js?v=45",
-  "./src/rules.js?v=45",
-  "./src/x01-rules.js?v=45"
+  "./assets/splash-dartboard-cape.webp?v=47",
+  "./assets/lex/bed-breakfast-26.svg?v=47",
+  "./assets/lex/camera-180.svg?v=47",
+  "./assets/lex/darts-great.svg?v=47",
+  "./assets/lex/dirty-30.svg?v=47",
+  "./assets/lex/hundred-caller.svg?v=47",
+  "./assets/lex/irish-33.svg?v=47",
+  "./assets/lex/lounge-legend.svg?v=47",
+  "./assets/lex/lounge-ecstatic.svg?v=47",
+  "./assets/lex/lounge-sad.svg?v=47",
+  "./assets/lex/lex-corp-activation.svg?v=47",
+  "./assets/lex/naughty-40.svg?v=47",
+  "./assets/lex/nifty-50.svg?v=47",
+  "./assets/lex/puppet-crisis.svg?v=47",
+  "./assets/lex/very-nice-60.svg?v=47",
+  "./assets/lex/wicked-bass.svg?v=47",
+  "./src/app.js?v=47",
+  "./src/lex-mode.js?v=47",
+  "./src/rules.js?v=47",
+  "./src/x01-rules.js?v=47"
 ];
 
 self.addEventListener("install", (event) => {

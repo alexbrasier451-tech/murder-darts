@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-label="Original animated playful neon Naughty 40 scene">
+  <defs>
+    <radialGradient id="naughty-bg" cx="50%" cy="42%" r="74%"><stop stop-color="#7d163f"/><stop offset="0.48" stop-color="#26091b"/><stop offset="1" stop-color="#050207"/></radialGradient>
+    <linearGradient id="naughty-neon" x1="0" x2="1"><stop stop-color="#ff91c8"/><stop offset="0.5" stop-color="#ff3b72"/><stop offset="1" stop-color="#ffdf6b"/></linearGradient>
+    <filter id="naughty-glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="naughty-shadow"><feDropShadow dx="0" dy="14" stdDeviation="9" flood-color="#000" flood-opacity="0.65"/></filter>
+  </defs>
+  <rect width="900" height="620" fill="url(#naughty-bg)"/>
+  <g opacity="0.26" stroke="#ff91c8" stroke-width="3">
+    <path d="M0 120h900M0 240h900M0 360h900M0 480h900M150 0v620M300 0v620M450 0v620M600 0v620M750 0v620"/>
+  </g>
+  <g fill="none" stroke="url(#naughty-neon)" stroke-width="14" filter="url(#naughty-glow)">
+    <path d="M222 125C280 52 358 76 450 124c92-48 170-72 228 1"/>
+    <path d="M225 130l-42-76 82 32M675 130l42-76-82 32"/>
+    <animate attributeName="opacity" values=".62;1;.78;1" dur="1.2s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(275 122)" filter="url(#naughty-shadow)">
+    <path d="M175 22c116 0 178 91 166 205-8 78-58 162-166 218C67 389 17 305 9 227-3 113 59 22 175 22z" fill="#b82056" stroke="#ff8fbd" stroke-width="12"/>
+    <path d="M82 39L30-34l98 44M268 39l52-73-98 44" fill="#b82056" stroke="#ff8fbd" stroke-width="12" stroke-linejoin="round"/>
+    <ellipse cx="115" cy="150" rx="33" ry="42" fill="#fff1de"/><ellipse cx="236" cy="150" rx="33" ry="42" fill="#fff1de"/>
+    <circle cx="124" cy="162" r="12" fill="#31101d"><animate attributeName="cx" values="124;116;124" dur="2.1s" repeatCount="indefinite"/></circle>
+    <circle cx="245" cy="162" r="12" fill="#31101d"><animate attributeName="cy" values="162;154;162" dur="2.1s" repeatCount="indefinite"/></circle>
+    <path d="M96 243c54 44 111 44 160 0-24 91-133 91-160 0z" fill="#320516" stroke="#ffbad4" stroke-width="9"/>
+    <path d="M175 279c28-21 56-13 70 10-23 25-50 35-78 28z" fill="#ff668f"><animate attributeName="d" values="M175 279c28-21 56-13 70 10-23 25-50 35-78 28z;M175 279c31-27 63-16 74 10-25 29-54 38-82 28z;M175 279c28-21 56-13 70 10-23 25-50 35-78 28z" dur="1.4s" repeatCount="indefinite"/></path>
+    <path d="M339 334c85 40 75 113 15 143-23 11-49 9-65-7 50 2 64-49 22-65" fill="none" stroke="#ff668f" stroke-width="18" stroke-linecap="round"/>
+    <path d="M350 477l25-48 27 43" fill="#ff668f"/>
+    <text x="175" y="224" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="96" fill="#ffdf6b" stroke="#3d0b20" stroke-width="13" paint-order="stroke">40</text>
+  </g>
+  <g filter="url(#naughty-glow)" fill="#ffdf6b">
+    <path d="M118 200l12 32 34 2-26 21 8 33-28-18-28 18 8-33-26-21 34-2z"><animateTransform attributeName="transform" type="rotate" from="0 118 242" to="360 118 242" dur="3s" repeatCount="indefinite"/></path>
+    <path d="M785 282l9 24 26 2-20 16 6 25-21-14-21 14 6-25-20-16 26-2z"><animateTransform attributeName="transform" type="rotate" from="360 785 316" to="0 785 316" dur="2.6s" repeatCount="indefinite"/></path>
+  </g>
+  <text x="450" y="82" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="62" fill="#fff1de" stroke="#4d0824" stroke-width="12" paint-order="stroke">NAUGHTY FORTY</text>
+  <text x="450" y="576" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-size="34" fill="#ff91c8">ABSOLUTELY NO BEHAVING</text>
+</svg>
