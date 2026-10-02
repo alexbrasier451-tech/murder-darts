@@ -1130,6 +1130,12 @@ textarea:focus-visible {
   --lex-c: #c77a32;
 }
 
+.lex-tone-nineteen {
+  --lex-a: #5ff8ec;
+  --lex-b: #ff463d;
+  --lex-c: #ffbd55;
+}
+
 .lex-tone-choice .lex-graphic-card::before {
   color: color-mix(in srgb, var(--lex-b) 44%, transparent);
   opacity: 0.24;
@@ -1248,6 +1254,13 @@ textarea:focus-visible {
     radial-gradient(circle at 76% 18%, color-mix(in srgb, var(--lex-a) 30%, transparent), transparent 28%);
 }
 
+.lex-tone-nineteen .lex-graphic-card::after {
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.04), transparent 38%, rgb(1 8 12 / 0.78)),
+    repeating-linear-gradient(180deg, transparent 0 8px, color-mix(in srgb, var(--lex-a) 14%, transparent) 9px 10px),
+    linear-gradient(94deg, transparent 0 22%, color-mix(in srgb, var(--lex-b) 24%, transparent) 23% 25%, transparent 26% 68%, color-mix(in srgb, var(--lex-a) 22%, transparent) 69% 71%, transparent 72%);
+}
+
 .lex-tone-hundred .lex-graphic-card strong,
 .lex-tone-maximum .lex-graphic-card strong {
   font-size: clamp(2.8rem, 14vw, 6.4rem);
@@ -1349,6 +1362,10 @@ textarea:focus-visible {
   animation-name: lex-breakfast-rise;
 }
 
+.lex-tone-nineteen .lex-scene-art {
+  animation-name: lex-nineteen-glitch;
+}
+
 .lex-tone-hundred .lex-copy,
 .lex-tone-maximum .lex-copy {
   box-shadow: 0 18px 48px rgb(0 0 0 / 0.62), 0 0 34px color-mix(in srgb, var(--lex-a) 34%, transparent);
@@ -1400,11 +1417,46 @@ textarea:focus-visible {
   font-size: clamp(2rem, 10vw, 5.2rem);
 }
 
+.lex-tone-nineteen .lex-graphic-card strong {
+  font-size: clamp(2rem, 10vw, 5.1rem);
+}
+
 .lex-tone-dirty .lex-copy,
 .lex-tone-naughty .lex-copy,
 .lex-tone-nifty .lex-copy,
 .lex-tone-breakfast .lex-copy {
   box-shadow: 0 18px 48px rgb(0 0 0 / 0.64), 0 0 34px color-mix(in srgb, var(--lex-a) 34%, transparent);
+}
+
+.lex-tone-nineteen .lex-copy {
+  box-shadow: 0 18px 48px rgb(0 0 0 / 0.68), 0 0 38px color-mix(in srgb, var(--lex-a) 38%, transparent);
+}
+
+@keyframes lex-nineteen-glitch {
+  0% {
+    opacity: 0;
+    transform: scale(1.12) translateX(-22px);
+    filter: saturate(0.3) contrast(1.7);
+  }
+  9% {
+    opacity: 1;
+    transform: scale(1.03) translateX(14px);
+  }
+  15% {
+    transform: scale(1.035) translateX(-9px) skewX(-1.5deg);
+    filter: saturate(1.8) contrast(1.18) hue-rotate(12deg);
+  }
+  22% {
+    transform: scale(1.02) translateX(5px);
+  }
+  31% {
+    transform: scale(1.025) translateX(-3px) skewX(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.02);
+    filter: saturate(1.24) contrast(1.08);
+  }
 }
 
 @keyframes lex-dirty-rattle {

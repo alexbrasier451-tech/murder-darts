@@ -3,6 +3,7 @@ import test from "node:test";
 import { getLexGraphic, lexSceneAsset } from "../src/lex-mode.js";
 
 const specials = [
+  [19, "N-N-N-N Nineteen", "nineteen", "nineteen-19"],
   [26, "Bed and Breakfast", "breakfast", "bed-breakfast-26"],
   [30, "Dirty 30", "dirty", "dirty-30"],
   [40, "Naughty 40", "naughty", "naughty-40"],

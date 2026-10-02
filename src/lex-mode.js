@@ -11,6 +11,7 @@ export function getLexGraphic(score) {
   }
 
   const scoreSpecials = new Map([
+    [19, { tone: "nineteen", scene: "nineteen", title: "N-N-N-N Nineteen", caption: "19 scored", kicker: "Two-second sampler engaged", art: "19" }],
     [26, { tone: "breakfast", scene: "breakfast", title: "Bed and Breakfast", caption: "26 scored: 20, 5 and 1", kicker: "Two and six, room included", art: "26" }],
     [30, { tone: "dirty", scene: "dirty", title: "Dirty 30", caption: "30 scored", kicker: "Filth level rising", art: "30" }],
     [40, { tone: "naughty", scene: "naughty", title: "Naughty 40", caption: "40 scored", kicker: "Behave yourself", art: "40" }],
@@ -108,7 +109,8 @@ export function lexSceneAsset(scene) {
     dirty: "dirty-30",
     naughty: "naughty-40",
     nifty: "nifty-50",
-    breakfast: "bed-breakfast-26"
+    breakfast: "bed-breakfast-26",
+    nineteen: "nineteen-19"
   };
 
   return assets[scene] || "darts-great";
