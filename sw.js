@@ -1,37 +1,40 @@
-const CACHE_NAME = "murder-darts-v49";
+const CACHE_NAME = "murder-darts-v50";
 
 const LEX_VOICE_URLS = new Set(Array.from({ length: 181 }, (_, score) =>
-  new URL(`./assets/lex/voice/${score}.mp3`, self.registration.scope).href
+  new URL(`./assets/lex/voice/${score}.mp3?v=50`, self.registration.scope).href
 ));
 
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=49",
+  "./styles.css?v=50",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-maskable.svg",
-  "./assets/splash-dartboard-cape.webp?v=49",
-  "./assets/lex/bed-breakfast-26.svg?v=49",
-  "./assets/lex/camera-180.svg?v=49",
-  "./assets/lex/darts-great.svg?v=49",
-  "./assets/lex/dirty-30.svg?v=49",
-  "./assets/lex/hundred-caller.svg?v=49",
-  "./assets/lex/irish-33.svg?v=49",
-  "./assets/lex/lounge-legend.svg?v=49",
-  "./assets/lex/lounge-ecstatic.svg?v=49",
-  "./assets/lex/lounge-sad.svg?v=49",
-  "./assets/lex/lex-corp-activation.svg?v=49",
-  "./assets/lex/naughty-40.svg?v=49",
-  "./assets/lex/nifty-50.svg?v=49",
-  "./assets/lex/nineteen-19.svg?v=49",
-  "./assets/lex/puppet-crisis.svg?v=49",
-  "./assets/lex/very-nice-60.svg?v=49",
-  "./assets/lex/wicked-bass.svg?v=49",
-  "./src/app.js?v=49",
-  "./src/lex-mode.js?v=49",
-  "./src/rules.js?v=49",
-  "./src/x01-rules.js?v=49",
+  "./assets/splash-dartboard-cape.webp?v=50",
+  "./assets/lex/bed-breakfast-26.svg?v=50",
+  "./assets/lex/camera-180.svg?v=50",
+  "./assets/lex/clickety-click-66.svg?v=50",
+  "./assets/lex/darts-great.svg?v=50",
+  "./assets/lex/dirty-30.svg?v=50",
+  "./assets/lex/hundred-caller.svg?v=50",
+  "./assets/lex/irish-33.svg?v=50",
+  "./assets/lex/lounge-legend.svg?v=50",
+  "./assets/lex/lounge-ecstatic.svg?v=50",
+  "./assets/lex/lounge-sad.svg?v=50",
+  "./assets/lex/lex-corp-activation.svg?v=50",
+  "./assets/lex/naughty-40.svg?v=50",
+  "./assets/lex/nifty-50.svg?v=50",
+  "./assets/lex/nineteen-19.svg?v=50",
+  "./assets/lex/puppet-crisis.svg?v=50",
+  "./assets/lex/seven-7.svg?v=50",
+  "./assets/lex/ten-from-len-10.svg?v=50",
+  "./assets/lex/very-nice-60.svg?v=50",
+  "./assets/lex/wicked-bass.svg?v=50",
+  "./src/app.js?v=50",
+  "./src/lex-mode.js?v=50",
+  "./src/rules.js?v=50",
+  "./src/x01-rules.js?v=50",
   ...LEX_VOICE_URLS
 ];
 

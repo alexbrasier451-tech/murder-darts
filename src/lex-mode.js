@@ -11,11 +11,14 @@ export function getLexGraphic(score) {
   }
 
   const scoreSpecials = new Map([
+    [7, { tone: "seven", scene: "seven", title: "SEVEN!", caption: "7 scored", kicker: "Straight to the board", art: "7" }],
+    [10, { tone: "len", scene: "len", title: "Ten from Len", caption: "10 scored", kicker: "Live from the oche", art: "10" }],
     [19, { tone: "nineteen", scene: "nineteen", title: "N-N-N-N Nineteen", caption: "19 scored", kicker: "Two-second sampler engaged", art: "19" }],
     [26, { tone: "breakfast", scene: "breakfast", title: "Bed and Breakfast", caption: "26 scored: 20, 5 and 1", kicker: "Two and six, room included", art: "26" }],
     [30, { tone: "dirty", scene: "dirty", title: "Dirty 30", caption: "30 scored", kicker: "Filth level rising", art: "30" }],
     [40, { tone: "naughty", scene: "naughty", title: "Naughty 40", caption: "40 scored", kicker: "Behave yourself", art: "40" }],
-    [50, { tone: "nifty", scene: "nifty", title: "Nifty 50", caption: "50 scored", kicker: "Chrome polished. Style engaged.", art: "50" }]
+    [50, { tone: "nifty", scene: "nifty", title: "Nifty 50", caption: "50 scored", kicker: "Chrome polished. Style engaged.", art: "50" }],
+    [66, { tone: "clickety", scene: "clickety", title: "Clickety Click", caption: "66 scored", kicker: "Eyes down", art: "66" }]
   ]);
   if (scoreSpecials.has(score)) {
     return scoreSpecials.get(score);
@@ -110,7 +113,10 @@ export function lexSceneAsset(scene) {
     naughty: "naughty-40",
     nifty: "nifty-50",
     breakfast: "bed-breakfast-26",
-    nineteen: "nineteen-19"
+    nineteen: "nineteen-19",
+    seven: "seven-7",
+    len: "ten-from-len-10",
+    clickety: "clickety-click-66"
   };
 
   return assets[scene] || "darts-great";

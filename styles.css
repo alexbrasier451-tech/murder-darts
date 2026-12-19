@@ -1136,6 +1136,24 @@ textarea:focus-visible {
   --lex-c: #ffbd55;
 }
 
+.lex-tone-seven {
+  --lex-a: #ffd25c;
+  --lex-b: #ff5247;
+  --lex-c: #fff1c0;
+}
+
+.lex-tone-len {
+  --lex-a: #7af0d1;
+  --lex-b: #327e84;
+  --lex-c: #ffbf66;
+}
+
+.lex-tone-clickety {
+  --lex-a: #ff8eb0;
+  --lex-b: #55d7d9;
+  --lex-c: #ffdf85;
+}
+
 .lex-tone-choice .lex-graphic-card::before {
   color: color-mix(in srgb, var(--lex-b) 44%, transparent);
   opacity: 0.24;

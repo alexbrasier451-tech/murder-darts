@@ -8,7 +8,7 @@ import {
   targetIsClosed,
   targetIsOpenFor,
   undoLastDart
-} from "./rules.js?v=49";
+} from "./rules.js?v=50";
 import {
   X01_FORMATS,
   applyX01Visit,
@@ -16,8 +16,8 @@ import {
   getX01Stats,
   getX01TargetLabel,
   undoX01Visit
-} from "./x01-rules.js?v=49";
-import { getLexGraphic, lexSceneAsset } from "./lex-mode.js?v=49";
+} from "./x01-rules.js?v=50";
+import { getLexGraphic, lexSceneAsset } from "./lex-mode.js?v=50";
 
 const MURDER_STORAGE_KEY = "murder-darts-current-match";
 const X01_STORAGE_KEY = "darts-x01-current-match";
@@ -116,7 +116,7 @@ function renderSplashScreen() {
   app.innerHTML = `
     <section class="splash-screen" aria-label="Darts Night opening screen">
       <div class="splash-art-frame">
-        <img src="./assets/splash-dartboard-cape.webp?v=49" alt="Dartboard with a red superhero cape" fetchpriority="high">
+        <img src="./assets/splash-dartboard-cape.webp?v=50" alt="Dartboard with a red superhero cape" fetchpriority="high">
       </div>
       <div class="splash-title">
         <p class="eyebrow">Darts scorer</p>
@@ -1449,7 +1449,7 @@ function showLexModeStatus(enabled) {
     "<div class=\"lex-corp-burst\" aria-hidden=\"true\"></div>",
     "<section class=\"lex-corp-popup\">",
     "<div class=\"lex-corp-scene\" aria-hidden=\"true\">",
-    "<img src=\"./assets/lex/lex-corp-activation.svg?v=49\" alt=\"\">",
+    "<img src=\"./assets/lex/lex-corp-activation.svg?v=50\" alt=\"\">",
     "</div>",
     "<div class=\"lex-corp-copy\">",
     "<span>Lex Corp</span>",
@@ -1507,7 +1507,7 @@ function playLexVoice(score) {
       lexVoice = new Audio();
       lexVoice.crossOrigin = "anonymous";
     }
-    lexVoice.src = `./assets/lex/voice/${score}.mp3`;
+    lexVoice.src = `./assets/lex/voice/${score}.mp3?v=50`;
     lexVoice.play().catch(() => {});
   } catch {
     // Audio failure must not affect the committed visit or graphic.
@@ -1531,7 +1531,7 @@ function showLexGraphic(graphic) {
     "<div class=\"lex-burst\" aria-hidden=\"true\"></div>",
     "<section class=\"lex-graphic-card\" data-art=\"" + escapeHtml(graphic.art || "") + "\">",
     "<div class=\"lex-scene lex-scene-" + escapeHtml(scene) + "\" aria-hidden=\"true\">",
-    "<img class=\"lex-scene-art\" src=\"./assets/lex/" + lexSceneAsset(scene) + ".svg?v=49\" alt=\"\">",
+    "<img class=\"lex-scene-art\" src=\"./assets/lex/" + lexSceneAsset(scene) + ".svg?v=50\" alt=\"\">",
     "</div>",
     "<div class=\"lex-copy\">",
     "<span>" + escapeHtml(graphic.kicker) + "</span>",
@@ -2574,7 +2574,7 @@ function registerServiceWorker() {
 
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("./sw.js?v=49", { updateViaCache: "none" })
+      .register("./sw.js?v=50", { updateViaCache: "none" })
       .then((registration) => registration.update())
       .catch(() => {});
   });

@@ -34,6 +34,7 @@ function numberWords(score) {
 function voiceLine(score) {
   const graphic = getLexGraphic(score);
   if (score === 3) return "Three. One two three and I come with the wicked!";
+  if (score === 7) return "Seven!";
   if (score === 19) return "Nineteen. N-n-n-n-nineteen!";
   if (score === 100) return "One... hundred!";
   const words = numberWords(score);
