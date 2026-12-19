@@ -1,33 +1,38 @@
-const CACHE_NAME = "murder-darts-v48";
+const CACHE_NAME = "murder-darts-v49";
+
+const LEX_VOICE_URLS = new Set(Array.from({ length: 181 }, (_, score) =>
+  new URL(`./assets/lex/voice/${score}.mp3`, self.registration.scope).href
+));
 
 const ASSETS = [
   "./",
   "./index.html",
-  "./styles.css?v=48",
+  "./styles.css?v=49",
   "./manifest.webmanifest",
   "./assets/icon.svg",
   "./assets/icon-maskable.svg",
-  "./assets/splash-dartboard-cape.webp?v=48",
-  "./assets/lex/bed-breakfast-26.svg?v=48",
-  "./assets/lex/camera-180.svg?v=48",
-  "./assets/lex/darts-great.svg?v=48",
-  "./assets/lex/dirty-30.svg?v=48",
-  "./assets/lex/hundred-caller.svg?v=48",
-  "./assets/lex/irish-33.svg?v=48",
-  "./assets/lex/lounge-legend.svg?v=48",
-  "./assets/lex/lounge-ecstatic.svg?v=48",
-  "./assets/lex/lounge-sad.svg?v=48",
-  "./assets/lex/lex-corp-activation.svg?v=48",
-  "./assets/lex/naughty-40.svg?v=48",
-  "./assets/lex/nifty-50.svg?v=48",
-  "./assets/lex/nineteen-19.svg?v=48",
-  "./assets/lex/puppet-crisis.svg?v=48",
-  "./assets/lex/very-nice-60.svg?v=48",
-  "./assets/lex/wicked-bass.svg?v=48",
-  "./src/app.js?v=48",
-  "./src/lex-mode.js?v=48",
-  "./src/rules.js?v=48",
-  "./src/x01-rules.js?v=48"
+  "./assets/splash-dartboard-cape.webp?v=49",
+  "./assets/lex/bed-breakfast-26.svg?v=49",
+  "./assets/lex/camera-180.svg?v=49",
+  "./assets/lex/darts-great.svg?v=49",
+  "./assets/lex/dirty-30.svg?v=49",
+  "./assets/lex/hundred-caller.svg?v=49",
+  "./assets/lex/irish-33.svg?v=49",
+  "./assets/lex/lounge-legend.svg?v=49",
+  "./assets/lex/lounge-ecstatic.svg?v=49",
+  "./assets/lex/lounge-sad.svg?v=49",
+  "./assets/lex/lex-corp-activation.svg?v=49",
+  "./assets/lex/naughty-40.svg?v=49",
+  "./assets/lex/nifty-50.svg?v=49",
+  "./assets/lex/nineteen-19.svg?v=49",
+  "./assets/lex/puppet-crisis.svg?v=49",
+  "./assets/lex/very-nice-60.svg?v=49",
+  "./assets/lex/wicked-bass.svg?v=49",
+  "./src/app.js?v=49",
+  "./src/lex-mode.js?v=49",
+  "./src/rules.js?v=49",
+  "./src/x01-rules.js?v=49",
+  ...LEX_VOICE_URLS
 ];
 
 self.addEventListener("install", (event) => {
@@ -52,6 +57,11 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") {
+    return;
+  }
+
+  if (LEX_VOICE_URLS.has(event.request.url)) {
+    event.respondWith(serveLexVoice(event.request));
     return;
   }
 
@@ -84,6 +94,36 @@ self.addEventListener("fetch", (event) => {
     })
   );
 });
+
+async function serveLexVoice(request) {
+  // Use the full clip for range slicing, even on a network cache miss.
+  const response = (await caches.match(request.url, { cacheName: CACHE_NAME })) || await fetch(request.url);
+  const range = /^bytes=(\d*)-(\d*)$/i.exec(request.headers.get("range") || "");
+  if (response.status !== 200 || !range || (!range[1] && !range[2])) {
+    return response;
+  }
+
+  const clip = await response.blob();
+  const [ , first, last ] = range;
+  const start = first ? Number(first) : Math.max(0, clip.size - Number(last));
+  const end = first && last ? Math.min(Number(last), clip.size - 1) : clip.size - 1;
+  if (start >= clip.size || start > end) {
+    return new Response(null, {
+      status: 416,
+      headers: { "Content-Range": `bytes */${clip.size}` }
+    });
+  }
+
+  return new Response(clip.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      "Accept-Ranges": "bytes",
+      "Content-Range": `bytes ${start}-${end}/${clip.size}`,
+      "Content-Length": String(end - start + 1),
+      "Content-Type": "audio/mpeg"
+    }
+  });
+}
 
 function isNavigationRequest(request) {
   return request.mode === "navigate" || (request.headers.get("accept") || "").includes("text/html");

@@ -8,7 +8,7 @@ import {
   targetIsClosed,
   targetIsOpenFor,
   undoLastDart
-} from "./rules.js?v=48";
+} from "./rules.js?v=49";
 import {
   X01_FORMATS,
   applyX01Visit,
@@ -16,8 +16,8 @@ import {
   getX01Stats,
   getX01TargetLabel,
   undoX01Visit
-} from "./x01-rules.js?v=48";
-import { getLexGraphic, lexSceneAsset } from "./lex-mode.js?v=48";
+} from "./x01-rules.js?v=49";
+import { getLexGraphic, lexSceneAsset } from "./lex-mode.js?v=49";
 
 const MURDER_STORAGE_KEY = "murder-darts-current-match";
 const X01_STORAGE_KEY = "darts-x01-current-match";
@@ -62,6 +62,7 @@ let splashDismissTimer = null;
 let x01LeagueCollapsed = false;
 let x01StatsCollapsed = false;
 let lexModeEnabled = loadLexMode();
+let lexVoice = null;
 let lexGraphicTimer = null;
 let lastLexIconTapAt = 0;
 let lexStatusTimer = null;
@@ -115,7 +116,7 @@ function renderSplashScreen() {
   app.innerHTML = `
     <section class="splash-screen" aria-label="Darts Night opening screen">
       <div class="splash-art-frame">
-        <img src="./assets/splash-dartboard-cape.webp?v=48" alt="Dartboard with a red superhero cape" fetchpriority="high">
+        <img src="./assets/splash-dartboard-cape.webp?v=49" alt="Dartboard with a red superhero cape" fetchpriority="high">
       </div>
       <div class="splash-title">
         <p class="eyebrow">Darts scorer</p>
@@ -1411,18 +1412,22 @@ function wireX01Events() {
 }
 
 function recordX01Visit(visit) {
+  const previousVisitCount = x01Match.history.length;
   x01Match = applyX01Visit(x01Match, visit);
-  const latestEntry = x01Match.history[x01Match.history.length - 1] || null;
+  const latestEntry = x01Match.history[previousVisitCount];
   ensureX01MatchIdentity(x01Match);
   syncCompletedX01Match();
   pendingX01Checkout = null;
   saveX01Match();
   render();
-  showLexGraphicForEntry(latestEntry);
+  showLexFeedbackForEntry(latestEntry);
 }
 
 function toggleLexMode() {
   lexModeEnabled = !lexModeEnabled;
+  if (!lexModeEnabled) {
+    lexVoice?.pause();
+  }
   saveLexMode();
   render();
   showLexModeStatus(lexModeEnabled);
@@ -1444,7 +1449,7 @@ function showLexModeStatus(enabled) {
     "<div class=\"lex-corp-burst\" aria-hidden=\"true\"></div>",
     "<section class=\"lex-corp-popup\">",
     "<div class=\"lex-corp-scene\" aria-hidden=\"true\">",
-    "<img src=\"./assets/lex/lex-corp-activation.svg?v=48\" alt=\"\">",
+    "<img src=\"./assets/lex/lex-corp-activation.svg?v=49\" alt=\"\">",
     "</div>",
     "<div class=\"lex-corp-copy\">",
     "<span>Lex Corp</span>",
@@ -1477,17 +1482,36 @@ function saveLexMode() {
   localStorage.setItem(LEX_MODE_STORAGE_KEY, lexModeEnabled ? "on" : "off");
 }
 
-function showLexGraphicForEntry(entry) {
-  if (!lexModeEnabled || !entry || entry.bust) {
+function showLexFeedbackForEntry(entry) {
+  if (!lexModeEnabled || !entry) {
     return;
   }
 
+  lexVoice?.pause();
+  if (entry.bust) {
+    return;
+  }
+
+  playLexVoice(entry.countedScore);
   const graphic = getLexGraphic(Number(entry.countedScore || 0));
   if (!graphic) {
     return;
   }
 
   showLexGraphic(graphic);
+}
+
+function playLexVoice(score) {
+  try {
+    if (!lexVoice) {
+      lexVoice = new Audio();
+      lexVoice.crossOrigin = "anonymous";
+    }
+    lexVoice.src = `./assets/lex/voice/${score}.mp3`;
+    lexVoice.play().catch(() => {});
+  } catch {
+    // Audio failure must not affect the committed visit or graphic.
+  }
 }
 
 function showLexGraphic(graphic) {
@@ -1507,7 +1531,7 @@ function showLexGraphic(graphic) {
     "<div class=\"lex-burst\" aria-hidden=\"true\"></div>",
     "<section class=\"lex-graphic-card\" data-art=\"" + escapeHtml(graphic.art || "") + "\">",
     "<div class=\"lex-scene lex-scene-" + escapeHtml(scene) + "\" aria-hidden=\"true\">",
-    "<img class=\"lex-scene-art\" src=\"./assets/lex/" + lexSceneAsset(scene) + ".svg?v=48\" alt=\"\">",
+    "<img class=\"lex-scene-art\" src=\"./assets/lex/" + lexSceneAsset(scene) + ".svg?v=49\" alt=\"\">",
     "</div>",
     "<div class=\"lex-copy\">",
     "<span>" + escapeHtml(graphic.kicker) + "</span>",
@@ -2550,7 +2574,7 @@ function registerServiceWorker() {
 
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("./sw.js?v=48", { updateViaCache: "none" })
+      .register("./sw.js?v=49", { updateViaCache: "none" })
       .then((registration) => registration.update())
       .catch(() => {});
   });

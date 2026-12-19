@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { statSync } from "node:fs";
 import test from "node:test";
 import { getLexGraphic, lexSceneAsset } from "../src/lex-mode.js";
 
@@ -19,7 +20,15 @@ test("maps new Lex scores to their dedicated scenes", () => {
   }
 });
 
-test("keeps ordinary scores quiet in Lex mode", () => {
+test("leaves ordinary scores without a Lex graphic", () => {
   assert.equal(getLexGraphic(41), null);
   assert.equal(lexSceneAsset("unknown"), "darts-great");
+});
+
+test("provides a recorded announcement for every accepted X01 visit score", () => {
+  const voiceDirectory = new URL("../assets/lex/voice/", import.meta.url);
+  for (let score = 0; score <= 180; score += 1) {
+    const audioFile = new URL(`${score}.mp3`, voiceDirectory);
+    assert.ok(statSync(audioFile, { throwIfNoEntry: false })?.size > 0, `Missing voice clip for ${score}`);
+  }
 });
