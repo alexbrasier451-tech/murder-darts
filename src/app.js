@@ -8,7 +8,7 @@ import {
   targetIsClosed,
   targetIsOpenFor,
   undoLastDart
-} from "./rules.js?v=50";
+} from "./rules.js?v=51";
 import {
   X01_FORMATS,
   applyX01Visit,
@@ -16,12 +16,13 @@ import {
   getX01Stats,
   getX01TargetLabel,
   undoX01Visit
-} from "./x01-rules.js?v=50";
-import { getLexGraphic, lexSceneAsset } from "./lex-mode.js?v=50";
+} from "./x01-rules.js?v=51";
+import { getLexGraphic, lexSceneAsset } from "./lex-mode.js?v=51";
 
 const MURDER_STORAGE_KEY = "murder-darts-current-match";
 const X01_STORAGE_KEY = "darts-x01-current-match";
 const X01_COMPLETED_MATCHES_KEY = "darts-x01-completed-matches";
+const X01_LAST_PLAYERS_KEY = "darts-x01-last-players";
 const PLAYERS_STORAGE_KEY = "darts-stored-players";
 const LEX_MODE_STORAGE_KEY = "darts-lex-mode";
 const SEGMENTS = [
@@ -73,6 +74,8 @@ if (x01Match) {
   syncCompletedX01Match();
 }
 
+let lastX01Players = loadX01PlayerPair();
+
 render();
 registerServiceWorker();
 
@@ -116,7 +119,7 @@ function renderSplashScreen() {
   app.innerHTML = `
     <section class="splash-screen" aria-label="Darts Night opening screen">
       <div class="splash-art-frame">
-        <img src="./assets/splash-dartboard-cape.webp?v=50" alt="Dartboard with a red superhero cape" fetchpriority="high">
+        <img src="./assets/splash-dartboard-cape.webp?v=51" alt="Dartboard with a red superhero cape" fetchpriority="high">
       </div>
       <div class="splash-title">
         <p class="eyebrow">Darts scorer</p>
@@ -663,9 +666,9 @@ function renderX01Setup() {
             <option value="practice">Solo practice</option>
           </select>
         </label>
-        ${renderPlayerSelectField("playerA", "Player 1", players[0]?.name || "Player 1")}
+        ${renderX01PlayerSelectField("playerA", "Player 1", 0)}
         <div class="x01-player-two-field">
-          ${renderPlayerSelectField("playerB", "Player 2", players[1]?.name || "Player 2")}
+          ${renderX01PlayerSelectField("playerB", "Player 2", 1)}
         </div>
         <label>
           <span>X01 start</span>
@@ -740,6 +743,9 @@ function renderX01Setup() {
   formatSelect.addEventListener("change", syncSetsField);
   setupForm.addEventListener("submit", (event) => {
     event.preventDefault();
+    if (x01Match?.status === "playing" && x01Match.history.length && !confirm("Replace the current X01 match?")) {
+      return;
+    }
     const form = new FormData(event.currentTarget);
     const practice = form.get("mode") === "practice";
     const names = (practice ? [form.get("playerA")] : [form.get("playerA"), form.get("playerB")]).map(normalizeName);
@@ -760,6 +766,9 @@ function renderX01Setup() {
     x01LeagueCollapsed = false;
     x01StatsCollapsed = false;
     saveX01Match();
+    if (!practice) {
+      lastX01Players = saveX01PlayerPair(x01Match.players);
+    }
     view = "x01-match";
     render();
   });
@@ -1238,17 +1247,7 @@ function wireNavigation() {
   });
 
   document.querySelectorAll("[data-action='show-x01-setup']").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!x01Match || confirm("Start a new X01 match?")) {
-        pendingX01Checkout = null;
-        x01LeagueCollapsed = false;
-        x01StatsCollapsed = false;
-        x01Match = null;
-        localStorage.removeItem(X01_STORAGE_KEY);
-        view = "x01-setup";
-        render();
-      }
-    });
+    button.addEventListener("click", openX01Setup);
   });
 
   document.querySelectorAll("[data-action='resume-x01']").forEach((button) => {
@@ -1257,6 +1256,12 @@ function wireNavigation() {
       render();
     });
   });
+}
+
+function openX01Setup() {
+  pendingX01Checkout = null;
+  view = "x01-setup";
+  render();
 }
 
 function wireMurderEvents() {
@@ -1348,17 +1353,7 @@ function wireX01Events() {
   });
 
   document.querySelectorAll("[data-action='x01-new']").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!x01Match.history.length || x01Match.status === "finished" || confirm("Start a new X01 match?")) {
-        pendingX01Checkout = null;
-        x01LeagueCollapsed = false;
-        x01StatsCollapsed = false;
-        x01Match = null;
-        localStorage.removeItem(X01_STORAGE_KEY);
-        view = "x01-setup";
-        render();
-      }
-    });
+    button.addEventListener("click", openX01Setup);
   });
 
   document.querySelectorAll("[data-x01-checkout-darts]").forEach((button) => {
@@ -1449,7 +1444,7 @@ function showLexModeStatus(enabled) {
     "<div class=\"lex-corp-burst\" aria-hidden=\"true\"></div>",
     "<section class=\"lex-corp-popup\">",
     "<div class=\"lex-corp-scene\" aria-hidden=\"true\">",
-    "<img src=\"./assets/lex/lex-corp-activation.svg?v=50\" alt=\"\">",
+    "<img src=\"./assets/lex/lex-corp-activation.svg?v=51\" alt=\"\">",
     "</div>",
     "<div class=\"lex-corp-copy\">",
     "<span>Lex Corp</span>",
@@ -1507,7 +1502,7 @@ function playLexVoice(score) {
       lexVoice = new Audio();
       lexVoice.crossOrigin = "anonymous";
     }
-    lexVoice.src = `./assets/lex/voice/${score}.mp3?v=50`;
+    lexVoice.src = `./assets/lex/voice/${score}.mp3?v=51`;
     lexVoice.play().catch(() => {});
   } catch {
     // Audio failure must not affect the committed visit or graphic.
@@ -1531,7 +1526,7 @@ function showLexGraphic(graphic) {
     "<div class=\"lex-burst\" aria-hidden=\"true\"></div>",
     "<section class=\"lex-graphic-card\" data-art=\"" + escapeHtml(graphic.art || "") + "\">",
     "<div class=\"lex-scene lex-scene-" + escapeHtml(scene) + "\" aria-hidden=\"true\">",
-    "<img class=\"lex-scene-art\" src=\"./assets/lex/" + lexSceneAsset(scene) + ".svg?v=50\" alt=\"\">",
+    "<img class=\"lex-scene-art\" src=\"./assets/lex/" + lexSceneAsset(scene) + ".svg?v=51\" alt=\"\">",
     "</div>",
     "<div class=\"lex-copy\">",
     "<span>" + escapeHtml(graphic.kicker) + "</span>",
@@ -1698,8 +1693,18 @@ function renderTopbar(title, eyebrow, actions) {
   `;
 }
 
-function renderPlayerSelectField(name, label, selectedName) {
+function renderX01PlayerSelectField(name, label, index) {
+  const remembered = lastX01Players[index];
+  const rosterName = remembered?.playerId && players.find((player) => player.id === remembered.playerId)?.name;
+  const selectedName = rosterName || remembered?.name || players[index]?.name || label;
   const options = playerSelectionNames(selectedName);
+  if (remembered && !options.includes(selectedName)) {
+    options.unshift(selectedName);
+  }
+  return renderPlayerSelectField(name, label, selectedName, options);
+}
+
+function renderPlayerSelectField(name, label, selectedName, options = playerSelectionNames(selectedName)) {
   const selected = normalizeName(selectedName);
 
   return `
@@ -2548,6 +2553,29 @@ function saveX01Match() {
   localStorage.setItem(X01_STORAGE_KEY, JSON.stringify(x01Match));
 }
 
+function loadX01PlayerPair() {
+  const saved = loadJson(X01_LAST_PLAYERS_KEY);
+  if (isX01PlayerPair(saved)) {
+    return saved;
+  }
+
+  // Recover the lineup for installs that predate the separate preference.
+  const previous = isX01PlayerPair(x01Match?.players) ? x01Match : loadX01CompletedMatches()
+    .filter((match) => isX01PlayerPair(match?.players))
+    .sort((left, right) => Date.parse(right.completedAt) - Date.parse(left.completedAt))[0];
+  return previous ? saveX01PlayerPair(previous.players) : [];
+}
+
+function isX01PlayerPair(pair) {
+  return Array.isArray(pair) && pair.length === 2 && pair.every((player) => typeof player?.name === "string" && player.name.trim());
+}
+
+function saveX01PlayerPair(matchPlayers) {
+  const pair = matchPlayers.map(({ name, playerId }) => ({ name, playerId }));
+  localStorage.setItem(X01_LAST_PLAYERS_KEY, JSON.stringify(pair));
+  return pair;
+}
+
 function loadJson(key) {
   try {
     const raw = localStorage.getItem(key);
@@ -2574,7 +2602,7 @@ function registerServiceWorker() {
 
   window.addEventListener("load", () => {
     navigator.serviceWorker
-      .register("./sw.js?v=50", { updateViaCache: "none" })
+      .register("./sw.js?v=51", { updateViaCache: "none" })
       .then((registration) => registration.update())
       .catch(() => {});
   });
